@@ -1,0 +1,17 @@
+[
+  {
+    "name": "OVHcloud Blog",
+    "url": "https://blog.ovhcloud.com/feed/",
+    "trust": "vendor"
+  },
+  {
+    "name": "Hacker News Frontpage",
+    "url": "https://hnrss.org/frontpage",
+    "trust": "community"
+  },
+  {
+    "name": "The Register Security",
+    "url": "https://www.theregister.com/security/headlines.atom",
+    "trust": "press"
+  }
+]
