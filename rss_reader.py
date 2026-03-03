@@ -18,6 +18,7 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import Counter
 from dataclasses import dataclass
 from typing import Iterable
 
@@ -30,12 +31,14 @@ class Source:
     name: str
     url: str
     trust: str = "manual"
+    topic: str = "general"
 
 
 @dataclass(frozen=True)
 class Entry:
     source_name: str
     source_trust: str
+    topic: str
     title: str
     link: str
     published: dt.datetime
@@ -70,6 +73,11 @@ def parse_args() -> argparse.Namespace:
         "--newest-first",
         action="store_true",
         help="Display newest entries first (default: oldest to newest).",
+    )
+    parser.add_argument(
+        "--show-mix",
+        action="store_true",
+        help="Print configured source mix by topic before fetching.",
     )
     return parser.parse_args()
 
@@ -109,11 +117,21 @@ def load_sources(path: str) -> list[Source]:
         name = str(item.get("name", "")).strip()
         url = str(item.get("url", "")).strip()
         trust = str(item.get("trust", "manual")).strip() or "manual"
+        topic = str(item.get("topic", "general")).strip() or "general"
         if not name or not url:
             raise ValueError(f"Source at index {idx} needs non-empty 'name' and 'url'.")
-        sources.append(Source(name=name, url=url, trust=trust))
+        sources.append(Source(name=name, url=url, trust=trust, topic=topic))
 
     return sources
+
+
+def show_mix(sources: list[Source]) -> None:
+    counts = Counter(src.topic for src in sources)
+    total = len(sources) or 1
+    print("Configured source mix:")
+    for topic, count in sorted(counts.items(), key=lambda t: t[1], reverse=True):
+        percent = 100 * count / total
+        print(f"- {topic}: {count} source(s) ({percent:.1f}%)")
 
 
 def fetch_xml(url: str, timeout: int) -> str:
@@ -159,6 +177,7 @@ def parse_rss(source: Source, root: ET.Element) -> list[Entry]:
             Entry(
                 source_name=source.name,
                 source_trust=source.trust,
+                topic=source.topic,
                 title=title,
                 link=link,
                 published=pub_dt,
@@ -196,6 +215,7 @@ def parse_atom(source: Source, root: ET.Element) -> list[Entry]:
             Entry(
                 source_name=source.name,
                 source_trust=source.trust,
+                topic=source.topic,
                 title=title,
                 link=link,
                 published=pub_dt,
@@ -220,7 +240,9 @@ def display(entries: Iterable[Entry], newest_first: bool) -> None:
     sorted_entries = sorted(entries, key=lambda e: e.published, reverse=newest_first)
     for entry in sorted_entries:
         ts = entry.published.isoformat()
-        print(f"{ts} | {entry.source_name} [{entry.source_trust}] | {entry.title}")
+        print(
+            f"{ts} | {entry.source_name} [{entry.source_trust}] ({entry.topic}) | {entry.title}"
+        )
         if entry.link:
             print(f"  {entry.link}")
 
@@ -228,6 +250,8 @@ def display(entries: Iterable[Entry], newest_first: bool) -> None:
 def main() -> int:
     args = parse_args()
     sources = load_sources(args.config)
+    if args.show_mix:
+        show_mix(sources)
     seen: set[str] = set()
 
     if args.once:

@@ -1,17 +1,86 @@
 [
   {
-    "name": "OVHcloud Blog",
-    "url": "https://blog.ovhcloud.com/feed/",
-    "trust": "vendor"
+    "name": "Foreign Affairs",
+    "url": "https://www.foreignaffairs.com/rss.xml",
+    "trust": "journal",
+    "topic": "geopolitics"
   },
   {
-    "name": "Hacker News Frontpage",
-    "url": "https://hnrss.org/frontpage",
-    "trust": "community"
+    "name": "War on the Rocks",
+    "url": "https://warontherocks.com/feed/",
+    "trust": "analysis",
+    "topic": "geopolitics"
   },
   {
-    "name": "The Register Security",
-    "url": "https://www.theregister.com/security/headlines.atom",
-    "trust": "press"
+    "name": "Council on Foreign Relations",
+    "url": "https://www.cfr.org/rss-feeds",
+    "trust": "think-tank",
+    "topic": "geopolitics"
+  },
+  {
+    "name": "Reuters World News",
+    "url": "https://feeds.reuters.com/Reuters/worldNews",
+    "trust": "wire",
+    "topic": "geopolitics"
+  },
+  {
+    "name": "BBC World",
+    "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
+    "trust": "public-media",
+    "topic": "geopolitics"
+  },
+  {
+    "name": "Reuters Politics",
+    "url": "https://feeds.reuters.com/Reuters/PoliticsNews",
+    "trust": "wire",
+    "topic": "domestic-politics"
+  },
+  {
+    "name": "AP Politics",
+    "url": "https://apnews.com/hub/politics/rss",
+    "trust": "wire",
+    "topic": "domestic-politics"
+  },
+  {
+    "name": "NPR Politics",
+    "url": "https://feeds.npr.org/1014/rss.xml",
+    "trust": "public-media",
+    "topic": "domestic-politics"
+  },
+  {
+    "name": "The Hill",
+    "url": "https://thehill.com/feed/",
+    "trust": "press",
+    "topic": "domestic-politics"
+  },
+  {
+    "name": "C-SPAN Politics",
+    "url": "https://www.c-span.org/rss/?programid=13",
+    "trust": "institutional",
+    "topic": "domestic-politics"
+  },
+  {
+    "name": "Ars Technica",
+    "url": "https://feeds.arstechnica.com/arstechnica/index",
+    "trust": "press",
+    "topic": "tech"
+  },
+  {
+    "name": "MIT Technology Review",
+    "url": "https://www.technologyreview.com/feed/",
+    "trust": "analysis",
+    "topic": "tech"
+  },
+  {
+    "name": "Financial Times Markets",
+    "url": "https://www.ft.com/markets?format=rss",
+    "trust": "press",
+    "topic": "finance"
+  },
+  {
+    "name": "WSJ Markets",
+    "url": "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
+    "trust": "press",
+    "topic": "finance"
   }
 ]

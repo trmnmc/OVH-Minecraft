@@ -17,17 +17,33 @@ cp sources.example.json sources.json
 
 2. Edit `sources.json` and keep only the outlets you trust.
 
-3. Run once (snapshot):
+3. Show the configured topic mix:
+
+```bash
+python3 rss_reader.py --config sources.json --show-mix --once
+```
+
+4. Run once (snapshot):
 
 ```bash
 python3 rss_reader.py --config sources.json --once
 ```
 
-4. Run live (polling):
+5. Run live (polling):
 
 ```bash
 python3 rss_reader.py --config sources.json --interval 120
 ```
+
+## Geopolitics-heavy default mix
+
+`sources.example.json` is tuned for a politics-first workflow by **source count**:
+
+- ~71% geopolitics + domestic politics (10 of 14 sources)
+- ~14% tech (2 of 14 sources)
+- ~14% finance (2 of 14 sources)
+
+If you want an exact 70/15/15 split, adjust source counts or duplicate trusted niche feeds in underrepresented topics.
 
 ## Config format
 
@@ -38,12 +54,14 @@ The config file is a JSON array:
   {
     "name": "Source label",
     "url": "https://example.com/feed.xml",
-    "trust": "your tag"
+    "trust": "your trust tag",
+    "topic": "geopolitics"
   }
 ]
 ```
 
-`trust` is optional and defaults to `manual`.
+- `trust` is optional and defaults to `manual`.
+- `topic` is optional and defaults to `general`.
 
 ## Sorting
 
